@@ -1,0 +1,32 @@
+/vendor
+/node_modules
+
+/public/build
+/public/hot
+/public/storage
+
+/storage/*.key
+/storage/logs
+/storage/framework/*
+/storage/app/*
+/storage/pail
+
+.env
+.env.backup
+.env.production
+.env.local
+
+.phpunit.result.cache
+.phpactor.json
+npm-debug.log
+yarn-error.log
+
+.DS_Store
+
+# IDEs
+/.idea
+/.vscode
+
+# Testing / tooling
+.phpunit.cache
+auth.json
