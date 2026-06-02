@@ -7,11 +7,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable, TwoFactorAuthenticatable;
+    use HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
@@ -74,8 +76,14 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password'          => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
+
         ];
     }
+
+    public function validTokens() { return $this->tokens()->where('revoked', false)->get(); }
+    
+    public function revokeAllTokens() { return $this->tokens()->update(['revoked' => true]); }
+
 }
